@@ -158,4 +158,4 @@ Rule: max |Δp| ≤ 0.03 and identical decisions on every clip more than 0.01 fr
 
 ## Not evaluated
 - No real-call backtest on private traffic for v2: tune the policy on your own traffic.
-- Latency on device: about 22 ms median per decision on the Apple Neural Engine (M-series MacBook, 8 s window, Core ML int8), measured under heavy machine load; not a quiet-device benchmark.
+- On-device latency: about 22 ms median per decision on the Apple Neural Engine (M-series MacBook, 8 s window, Core ML int8), measured under heavy machine load; not a quiet-device benchmark.
