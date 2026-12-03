@@ -1,0 +1,26 @@
+Haku Machiwake v2 (audio end-of-turn model)
+Copyright 2026 Shahir
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+MODIFIED WORK: EmbeddingGemma 2
+  The model files in this release (model.safetensors, onnx/eot_model.onnx and coreml/eot_8s_int8.mlpackage) contain a
+  modified copy of EmbeddingGemma 2 by Google DeepMind (https://huggingface.co/google/embeddinggemma-2,
+  revision f9972ac22e696a105c482202646979e33e4b5a1e), licensed under the Apache License, Version 2.0.
+  Changes made by us: kept only the audio subsample convolution and audio encoder layers 0-3; removed every later
+  audio layer and the audio projection, and the text, vision and video parts; fine-tuned layers 2-3; added a
+  202k-parameter end-of-turn head that reads layers 1-3.
+
+DATA (attribution, CC BY 4.0)
+  Training:
+  - pipecat-ai/smart-turn-data-v3.2-train by Daily / Pipecat AI (CC BY 4.0; its noise clips are from Freesound, CC0).
+    https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-train
+  - Gridspace-Stanford Harper Valley speech dataset by Gridspace and Stanford (CC BY 4.0).
+    https://github.com/cricketclub/gridspace-stanford-harper-valley
+  - ICSI Meeting Corpus (CC BY 4.0), Edinburgh distribution, via the unmodified copy at
+    https://huggingface.co/datasets/aaronyee/icsi-meeting-corpus
+  - AMI Meeting Corpus, train split only (CC BY 4.0). https://huggingface.co/datasets/edinburghcstr/ami
+  Hold/end labels were derived by us from the word and segment timings of these corpora.
+  v1 threshold calibration used the AMI validation split (CC BY 4.0); v2 was selected on held-out Harper Valley calls,
+  held-out ICSI meetings and smart-turn shards 81-82 (not trained on).
+  Evaluation only (not trained on): livekit/eot-bench-data (CC BY 4.0) with livekit/eot-bench (Apache-2.0).

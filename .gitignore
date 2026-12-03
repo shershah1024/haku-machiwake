@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+model.safetensors
+*.onnx
+*.mlpackage
+*.mlpackage.zip
+*.wav
