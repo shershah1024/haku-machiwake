@@ -1,10 +1,10 @@
 # Haku Machiwake (待ち分け): audio-only end-of-turn detection
 
+Haku Machiwake is an audio-only, on-device end-of-turn detection model. Input: the last 8 s of 16 kHz mono audio, scored 200 ms into a pause; no transcript or ASR. Output: an end-of-turn probability. It is 4 Conformer layers from EmbeddingGemma 2's audio tower plus a 202k-parameter head (94 MB as int8, 205 MB as safetensors). It ships for PyTorch, ONNX and Core ML (int8, Apple Neural Engine). Trained on 23 languages, benchmarked on 14; Apache-2.0.
+
 **Haku Machiwake beats the other small open audio-only end-of-turn models:** fewer false cut-offs than Smart Turn v3.2 and Inworld SAVA in all 14 eot-bench languages (mean 28.3% vs 40.6% and 37.2% at a 300 ms budget), and fewer than p99lab turn-1-mini on English overall (36.5% vs 39.6%). Full results, including where turn-1-mini is still slightly ahead, are below.
 
-*Machiwake* (待ち分け) means "telling when to wait". This is version 2 of the model; "v1" in the tables below is our earlier, unreleased checkpoint.
-
-Is the user done talking? This model answers from **audio alone**, with no transcript needed. It reads the last 8 seconds of 16 kHz speech when a pause starts and gives P(end of turn). It is trained to decide 200 ms into the pause, and it works in **14 languages**. v2 adds real two-party dialogue (phone calls and meetings) and telephone/noise-floor augmentation to v1's training.
+*Machiwake* (待ち分け) means "telling when to wait". This is version 2; "v1" in the tables is our earlier, unreleased checkpoint. v2 adds real two-party dialogue (phone calls and meetings) and telephone and noise-floor augmentation.
 
 On LiveKit's public [eot-bench](https://github.com/livekit/eot-bench) (official protocol, 14 languages, 16,230 real pauses), compared with the other small open audio-only models:
 
