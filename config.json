@@ -1,5 +1,5 @@
 {
- "architecture": "EG2 audio tower layers 0-3 (2,3 fine-tuned) + 202k causal EOT head (v2)",
+ "architecture": "EG2 audio tower layers 0-3 (2,3 fine-tuned) + 202k causal EOT head",
  "base_model": "google/embeddinggemma-2",
  "base_revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
  "sample_rate": 16000,
@@ -7,10 +7,10 @@
  "n_mel_frames": 800,
  "n_frames": 200,
  "threshold": 0.3574,
- "source_checkpoint": "v2 training step 3920 (end of epoch 1), chosen on the dev set only",
+ "source_checkpoint": "training step 3920 (end of epoch 1), chosen on the dev set only",
  "clip_threshold_note": "threshold (0.3574) is the F1-optimal cut on single dev clips that end 200 ms into a pause; for streaming use streaming_policies.",
  "streaming_policies": {
-  "note": "Tuned on the v2 dev set (held-out HarperValley calls + ICSI meetings, n_hold=4111, n_eot=1662), not on eot-bench. Score once 200 ms into each pause; respond when silence >= action_delay_s and p >= threshold, else at timeout_s.",
+  "note": "Tuned on the dev set (held-out HarperValley calls + ICSI meetings, n_hold=4111, n_eot=1662), not on eot-bench. Score once 200 ms into each pause; respond when silence >= action_delay_s and p >= threshold, else at timeout_s.",
   "fast": {
    "threshold": 0.52,
    "action_delay_s": 0.2,
@@ -72,6 +72,6 @@
   "auc": 0.8835,
   "n": 6914,
   "pos": 2219,
-  "set": "v2 dev (HVB 58 held-out calls + ICSI 5 held-out meetings + smart-turn shards 81-82 human), clips ending 200 ms into the pause; never eot-bench"
+  "set": "dev (HVB 58 held-out calls + ICSI 5 held-out meetings + smart-turn shards 81-82 human), clips ending 200 ms into the pause; never eot-bench"
  }
 }
