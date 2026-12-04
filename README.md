@@ -28,7 +28,7 @@ At 600 ms the 14-language mean is 10.7% (SAVA 13.0%, Smart Turn 13.9%). Per-lang
 
 Every format takes the same five fixed-shape inputs, made by `eot_preprocess.py`, which needs only numpy: slow AGC, then log-mel, then 4 frame scalars. The model is 4 Conformer layers from EmbeddingGemma 2's audio tower plus a 202k-parameter head.
 
-**Speed:** about 22 ms per decision on the Apple Neural Engine (M-series MacBook, 8 s window, Core ML int8, median; measured while the machine was under heavy load, so a quiet device should be faster), plus a few ms of numpy preprocessing.
+**Speed:** about 16 ms per decision on the Apple Neural Engine (Apple M1, 8 s window, Core ML int8; median of 300 runs, p90 17 ms), plus about 2 ms of numpy preprocessing: about 17 ms end to end.
 
 ## Get the weights
 
